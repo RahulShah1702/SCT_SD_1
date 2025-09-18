@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .converter {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 320px;
+        }
+        h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        .input-group {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        select {
+            flex-basis: 80px; /* Give the select box a fixed width */
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="converter">
+        <h2>Temperature Converter 🌡️</h2>
+        <div class="input-group">
+            <input type="number" id="tempValue" placeholder="Enter temperature" autofocus>
+            <select id="unitSelect">
+                <option value="C">°C</option>
+                <option value="F">°F</option>
+                <option value="K">K</option>
+            </select>
+        </div>
+        <button id="convertBtn">Convert</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // Get references to the HTML elements
+        const tempInput = document.getElementById('tempValue');
+        const unitSelect = document.getElementById('unitSelect');
+        const convertBtn = document.getElementById('convertBtn');
+        const resultDiv = document.getElementById('result');
+
+        // Function to perform the temperature conversion
+        function convertTemperature() {
+            const tempValue = parseFloat(tempInput.value);
+            const unit = unitSelect.value;
+
+            // Check if the input is a valid number
+            if (isNaN(tempValue)) {
+                resultDiv.textContent = "Please enter a valid number!";
+                return;
+            }
+
+            let celsius, fahrenheit, kelvin;
+
+            // Perform calculation based on the selected unit
+            switch (unit) {
+                case 'C':
+                    celsius = tempValue;
+                    fahrenheit = (celsius * 9/5) + 32;
+                    kelvin = celsius + 273.15;
+                    resultDiv.innerHTML = `
+                        ${fahrenheit.toFixed(2)} °F <br>
+                        ${kelvin.toFixed(2)} K
+                    `;
+                    break;
+
+                case 'F':
+                    fahrenheit = tempValue;
+                    celsius = (fahrenheit - 32) * 5/9;
+                    kelvin = celsius + 273.15;
+                    resultDiv.innerHTML = `
+                        ${celsius.toFixed(2)} °C <br>
+                        ${kelvin.toFixed(2)} K
+                    `;
+                    break;
+
+                case 'K':
+                    kelvin = tempValue;
+                    celsius = kelvin - 273.15;
+                    fahrenheit = (celsius * 9/5) + 32;
+                    resultDiv.innerHTML = `
+                        ${celsius.toFixed(2)} °C <br>
+                        ${fahrenheit.toFixed(2)} °F
+                    `;
+                    break;
+            }
+        }
+        
+        // Add event listeners to the button and input field
+        convertBtn.addEventListener('click', convertTemperature);
+        tempInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                convertTemperature();
+            }
+        });
+
+    </script>
+</body>
+</html>
